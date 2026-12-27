@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bumblz AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="bee">🐝</span><div><b>BUMBLZ AI</b><small>PERSONAL HQ</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-tab="home">⌂ <span>Dashboard</span></button>
+      <button class="nav" data-tab="habits">☑ <span>My habits</span></button>
+      <button class="nav" data-tab="coaches">✦ <span>AI coaches</span></button>
+      <button class="nav" data-tab="bots">♟ <span>Bot league</span></button>
+      <div class="sidebar-bottom"><div class="privacy">🔒 <span>Saved on this computer</span></div><small>VERSION 1.0 · PERSONAL</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow" id="dateLine">YOUR PERSONAL HQ</div><h1 id="pageTitle">Dashboard</h1></div><div class="profile"><span class="status-dot"></span> Bumblz <div class="avatar">B</div></div></header>
+      <section id="home" class="page active">
+        <div class="welcome"><div><div class="eyebrow">WELCOME BACK</div><h2>Make today count.</h2><p>Small wins build big progress. Your goals, your pace.</p></div><div class="welcome-bee">🐝</div></div>
+        <div class="stats">
+          <div class="stat"><span>TOTAL XP</span><strong id="xpTotal">0</strong><small>Earned from completed habits</small></div>
+          <div class="stat"><span>TODAY'S HABITS</span><strong id="habitCount">0/0</strong><small>Completed today</small></div>
+          <div class="stat"><span>DAILY PROGRESS</span><strong id="percent">0%</strong><small>Keep building consistency</small></div>
+        </div>
+        <div class="panel goal-panel"><div class="panel-head"><div><div class="eyebrow">MAIN GOAL</div><h3 id="goalDisplay">Set your first goal</h3></div><button class="soft-button" id="editGoalBtn">Edit goal</button></div><p>Choose one meaningful thing to work toward. You can change it whenever you want.</p></div>
+        <div class="two-col">
+          <div class="panel"><div class="panel-head"><h3>Today's habits</h3><button class="text-button" data-goto="habits">Manage ↗</button></div><div id="homeHabits" class="habit-list"></div></div>
+          <div class="panel"><div class="panel-head"><h3>Bot league</h3><button class="text-button" data-goto="bots">View league ↗</button></div><div id="miniLeague"></div><p class="muted note">Bot scores are fictional practice competitors.</p></div>
+        </div>
+      </section>
+      <section id="habits" class="page">
+        <div class="intro-row"><div><div class="eyebrow">BUILD YOUR ROUTINE</div><h2>Your habits, your rules.</h2><p>Add, rename, edit or remove habits. Pick what matters to you.</p></div><button class="primary-button" id="addHabitBtn">＋ Add a habit</button></div>
+        <div class="panel"><div class="panel-head"><h3>My daily habits</h3><span class="muted" id="habitSummary"></span></div><div id="habitEditor" class="habit-editor"></div></div>
+        <div class="tip">💡 <b>Tip:</b> Make habits clear and realistic. You can customize the title and XP reward for each one.</div>
+      </section>
+      <section id="coaches" class="page">
+        <div class="eyebrow">THREE DIFFERENT PERSPECTIVES</div><h2>Your coach room</h2><p class="subheading">Choose a coach to get feedback based on your goal and today's progress.</p>
+        <div class="coach-grid">
+          <article class="coach-card"><div class="coach-icon blue">🧠</div><h3>Atlas</h3><span class="tag">DISCIPLINE COACH</span><p>Direct, structured and focused on consistency.</p><button class="primary-button coach-btn" data-coach="Atlas">Get Atlas's critique</button></article>
+          <article class="coach-card"><div class="coach-icon orange">🔥</div><h3>Blaze</h3><span class="tag">COMPETITION COACH</span><p>Pushes you to set a challenge and follow through.</p><button class="primary-button coach-btn" data-coach="Blaze">Get Blaze's critique</button></article>
+          <article class="coach-card"><div class="coach-icon green">🎯</div><h3>Ace</h3><span class="tag">STRATEGY COACH</span><p>Turns big goals into manageable next steps.</p><button class="primary-button coach-btn" data-coach="Ace">Get Ace's critique</button></article>
+        </div>
+        <div class="panel feedback-panel" id="feedbackPanel"><div class="eyebrow">COACH FEEDBACK</div><h3>Ready when you are</h3><p class="muted">Your coach will review your current goal and completed habits here.</p></div>
+        <div class="tip">Note: Coach feedback is generated locally using built-in coaching logic. It does not call an external AI service.</div>
+      </section>
+      <section id="bots" class="page">
+        <div class="eyebrow">SIMULATED COMPETITORS</div><h2>Bot league</h2><p class="subheading">Compete against fictional bots. Their progress is simulated, not real people.</p>
+        <div class="panel"><div class="panel-head"><h3>Leaderboard</h3><span class="muted">Practice league</span></div><div id="leaderboard"></div></div>
+        <div class="panel challenge-panel"><div><div class="eyebrow">YOUR CHALLENGE</div><h3>Beat your personal best.</h3><p class="muted">Complete your custom habits to earn XP and climb the table.</p></div><div class="challenge-badge">🏆</div></div>
+      </section>
+      <footer>🐝 BUMBLZ AI <span>Private local app · Your data stays on this computer</span></footer>
+    </main>
+  </div>
+  <dialog id="goalDialog"><form method="dialog" id="goalForm"><div class="dialog-head"><h3>Edit your main goal</h3><button class="x-button" value="cancel">×</button></div><label for="goalInput">What are you working toward?</label><textarea id="goalInput" maxlength="180" placeholder="e.g. Improve my soccer skills and grow my YouTube channel"></textarea><div class="dialog-actions"><button class="soft-button" value="cancel">Cancel</button><button class="primary-button" id="saveGoalBtn" value="save">Save goal</button></div></form></dialog>
+  <dialog id="habitDialog"><form method="dialog" id="habitForm"><div class="dialog-head"><h3 id="habitDialogTitle">Add a habit</h3><button class="x-button" value="cancel">×</button></div><label for="habitName">Habit name</label><input id="habitName" maxlength="60" placeholder="e.g. Practice ball control" required><label for="habitXP">XP reward</label><input id="habitXP" type="number" min="5" max="100" step="5" value="25" required><div class="dialog-actions"><button class="soft-button" value="cancel">Cancel</button><button class="primary-button" id="saveHabitBtn" value="save">Save habit</button></div></form></dialog>
+  <script src="renderer.js"></script>
+</body>
+</html>
